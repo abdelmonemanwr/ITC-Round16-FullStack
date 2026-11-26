@@ -1,0 +1,131 @@
+﻿{
+   "CodeGenerationMode": 6,
+   "ContextClassName": "DepiContext",
+   "ContextNamespace": null,
+   "FilterSchemas": false,
+   "IncludeConnectionString": true,
+   "IrregularWords": null,
+   "MinimumProductVersion": "2.6.1845",
+   "ModelNamespace": null,
+   "OutputContextPath": null,
+   "OutputPath": "Models",
+   "PluralRules": null,
+   "PreserveCasingWithRegex": true,
+   "ProjectRootNamespace": "ReverseEngineering",
+   "Schemas": null,
+   "SelectedHandlebarsLanguage": 2,
+   "SelectedToBeGenerated": 0,
+   "SingularRules": null,
+   "T4TemplatePath": null,
+   "Tables": [
+      {
+         "Name": "[dbo].[Course]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Department]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Ins_Course]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Instructor]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Stud_Course]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Student]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[StudentAudit]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Topic]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[vw_InstructorName]",
+         "ObjectType": 3
+      },
+      {
+         "Name": "[dbo].[vw_ManagerTopics]",
+         "ObjectType": 3
+      },
+      {
+         "Name": "[dbo].[vw_StudentInfo]",
+         "ObjectType": 3
+      },
+      {
+         "Name": "[dbo].[vw_V1]",
+         "ObjectType": 3
+      },
+      {
+         "Name": "[dbo].[sp_getDepartmentName]",
+         "ObjectType": 1
+      },
+      {
+         "Name": "[dbo].[sp_NoStudentPerDept]",
+         "ObjectType": 1
+      },
+      {
+         "Name": "[dbo].[getDepartmentName]",
+         "ObjectType": 2
+      },
+      {
+         "Name": "[dbo].[getManagerName]",
+         "ObjectType": 2
+      },
+      {
+         "Name": "[dbo].[getMonthName]",
+         "ObjectType": 2
+      },
+      {
+         "Name": "[dbo].[getStudent]",
+         "ObjectType": 2
+      },
+      {
+         "Name": "[dbo].[getStudentName]",
+         "ObjectType": 2
+      },
+      {
+         "Name": "[dbo].[rangeBetweenValues]",
+         "ObjectType": 2
+      }
+   ],
+   "UiHint": null,
+   "UncountableWords": null,
+   "UseAsyncStoredProcedureCalls": true,
+   "UseBoolPropertiesWithoutDefaultSql": false,
+   "UseDatabaseNames": true,
+   "UseDatabaseNamesForRoutines": true,
+   "UseDateOnlyTimeOnly": true,
+   "UseDbContextSplitting": false,
+   "UseDecimalDataAnnotationForSprocResult": true,
+   "UseFluentApiOnly": false,
+   "UseHandleBars": false,
+   "UseHierarchyId": false,
+   "UseInflector": true,
+   "UseInternalAccessModifiersForSprocsAndFunctions": false,
+   "UseLegacyPluralizer": false,
+   "UseManyToManyEntity": false,
+   "UseMaxSizeForStringInputParameters": false,
+   "UseNoDefaultConstructor": false,
+   "UseNoNavigations": false,
+   "UseNoObjectFilter": false,
+   "UseNodaTime": false,
+   "UseNullableReferences": false,
+   "UsePrefixNavigationNaming": false,
+   "UseSchemaFolders": false,
+   "UseSchemaNamespaces": false,
+   "UseSpatial": false,
+   "UseT4": false,
+   "UseT4Split": false,
+   "UseTypedTvpParameters": true
+}
