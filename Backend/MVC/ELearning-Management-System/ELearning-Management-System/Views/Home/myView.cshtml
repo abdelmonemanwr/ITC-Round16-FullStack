@@ -1,0 +1,27 @@
+﻿<style>
+	h2{
+		background-color: red;
+	}
+
+</style>
+
+<script>
+	console.log("hello");
+</script>
+
+@{
+	int x = 23;
+}
+
+<h2>welcome to my view - @x</h2>
+
+@if (x > 0)
+{
+	<h2>pos - @x</h2>
+}
+else
+{
+	<p>neg</p>
+}
+
+@* @foreach(vaa) *@
