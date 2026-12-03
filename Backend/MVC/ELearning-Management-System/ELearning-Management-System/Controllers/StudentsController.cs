@@ -1,0 +1,77 @@
+﻿using ELearning_Management_System.Models;
+using ELearning_Management_System.ViewModels;
+using Microsoft.AspNetCore.Mvc;
+
+namespace ELearning_Management_System.Controllers
+{
+    public class StudentsController : Controller
+    {
+        private readonly MiniLMSContext miniLMSContext;
+
+        public StudentsController(MiniLMSContext miniLMSContext)
+        {
+            this.miniLMSContext = miniLMSContext;
+        }
+
+        //[HttpGet]
+        //public IActionResult GetStudents()
+        //{
+        //    var students = miniLMSContext.Students.ToList();
+        //    return View("ShowStudents", students);
+        //}
+
+        //[HttpGet]
+        //public IActionResult GetStudents()
+        //{
+        //    string msg = "hello world";
+        //    int temp = 33;
+        //    List<string> branches = [ "Sohg", "tanta", "cairo", "alex" ];
+        //    string color = "blue";
+
+        //    // k: string, v: object
+        //    ViewData["Msg"] = msg;
+        //    ViewData["Temp"] = temp;
+        //    ViewBag.Color = color;
+        //    ViewData["Branches"] = branches;
+
+        //    ViewBag.Msg = "hello";
+        //    ViewData["Color"] = "red";
+
+        //    var students = miniLMSContext.Students.ToList();
+        //    return View("ShowStudents", students);
+        //}
+
+
+        [HttpGet]
+        public IActionResult GetStudents()
+        {
+            string msg = "hello world";
+            string color = "blue";
+
+            var students = miniLMSContext.Students.ToList();
+            List<GetStudentViewModel> studentsVM = new();
+            foreach(var st in students)
+            {
+                studentsVM.Add(new GetStudentViewModel(){
+                    Name = st.Name,
+                    Email = st.Email,
+                    Address = st.Address,
+                    Id = st.Id,
+                    PhoneNumber = st.PhoneNumber,
+                    ImageUrl = st.ImageUrl
+                });
+            }
+
+            return View("ShowStudents", new GetStudentsVM()
+            {
+                StudentViewModel = studentsVM,
+                Color = color,
+                Msg = msg
+            });
+        }
+
+        // ViewData
+        // ViewBag
+        // ViewModel
+    }
+}

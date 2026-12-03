@@ -1,3 +1,6 @@
+using ELearning_Management_System.Models;
+using Microsoft.EntityFrameworkCore;
+
 namespace ELearning_Management_System
 {
     public class Program
@@ -8,6 +11,12 @@ namespace ELearning_Management_System
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+
+            builder.Services.AddDbContext<MiniLMSContext>(options =>
+            {
+                options.UseLazyLoadingProxies();
+                options.UseSqlServer(builder.Configuration.GetConnectionString("MiniLMS"));
+            });
 
             var app = builder.Build();
 

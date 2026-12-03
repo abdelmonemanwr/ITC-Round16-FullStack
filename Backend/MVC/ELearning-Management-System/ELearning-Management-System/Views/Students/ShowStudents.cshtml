@@ -1,0 +1,45 @@
+﻿@* @using ELearning_Management_System.ViewModels *@
+@model GetStudentsVM
+
+@* @model List<Student> *@
+
+@* <h2 style="color:@Model?.Color">@Model.Msg</h2> *@
+
+@* 
+	<ul>
+	@foreach (var br in ViewBag.Branches)
+	{
+		<li>@br</li>
+	}
+	</ul> *@
+
+@* <h2>@(ViewBag.Temp+2)</h2> *@
+
+
+
+<table class="table table-bordered table-hover">
+	<thead>
+		<tr>
+			<th>Id</th>
+			<th>Name</th>
+			<th>Email</th>
+			<th>Phone</th>
+			<th>Address</th>
+			<th>Image</th>
+		</tr>
+	</thead>
+	<tbody>
+		@foreach(var student in Model.StudentViewModel)
+		{
+			<tr>
+				<td>@student.Id</td>
+				<td>@student.Name</td>
+				<td>@student.Email</td>
+				<td>@student.PhoneNumber</td>
+				<td>@student.Address</td>
+				<td><img style="width: 100px; height: auto;" src="@student?.ImageUrl" alt="@student.Name" class="img-thumbnail" /></td>
+			</tr>
+		}
+	</tbody>
+</table>
+
