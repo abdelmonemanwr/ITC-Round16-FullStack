@@ -38,6 +38,7 @@ namespace ELearning_Management_System.Controllers
             catch (Exception ex)
             {
                 ModelState.AddModelError("File", ex.Message);
+                return View(model);
             }
 
             return View("Upload", new UploadViewModel());
