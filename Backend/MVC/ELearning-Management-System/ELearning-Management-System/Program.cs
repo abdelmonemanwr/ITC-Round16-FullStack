@@ -1,4 +1,6 @@
 using ELearning_Management_System.Models;
+using ELearning_Management_System.Services.Abstraction;
+using ELearning_Management_System.Services.Implementation;
 using Microsoft.EntityFrameworkCore;
 
 namespace ELearning_Management_System
@@ -18,6 +20,8 @@ namespace ELearning_Management_System
                 options.UseSqlServer(builder.Configuration.GetConnectionString("MiniLMS"));
             });
 
+            builder.Services.AddScoped<IUploadService, UploadService>();
+
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
@@ -29,6 +33,8 @@ namespace ELearning_Management_System
             }
 
             app.UseHttpsRedirection();
+            app.UseStaticFiles(); // register middleware to be able to serve static files from wwwroot folder
+
             app.UseRouting();
 
             app.UseAuthorization();
