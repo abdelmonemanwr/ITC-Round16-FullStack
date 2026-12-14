@@ -14,7 +14,7 @@ namespace ELearning_Management_System.Services.Implementation
 
         public async Task<string> UploadFileAsync(IFormFile file)
         {
-            // 1. Validate file extension
+            // 1. Validate file Size
             if (file.Length > Constants.MaxFileSize)
             {
                 throw new ArgumentException($"File size exceeds the maximum limit of {Constants.MaxFileSize} bytes.");
