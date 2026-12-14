@@ -1,3 +1,4 @@
+using ELearning_Management_System.Middlewares;
 using ELearning_Management_System.Models;
 using Microsoft.EntityFrameworkCore;
 
@@ -18,6 +19,11 @@ namespace ELearning_Management_System
                 options.UseSqlServer(builder.Configuration.GetConnectionString("MiniLMS"));
             });
 
+            builder.Services.AddSession(options =>
+            {
+                options.IdleTimeout = TimeSpan.FromMinutes(60);
+            });
+
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
@@ -28,9 +34,11 @@ namespace ELearning_Management_System
                 app.UseHsts();
             }
 
+            app.UseMiddleware<FileLoggerMiddleware>();
+
             app.UseHttpsRedirection();
             app.UseRouting();
-
+            app.UseSession();
             app.UseAuthorization();
 
             app.MapStaticAssets();
@@ -38,7 +46,7 @@ namespace ELearning_Management_System
                 name: "default",
                 pattern: "{controller=Home}/{action=Index}/{id?}")
                 .WithStaticAssets();
-
+    
             app.Run();
         }
     }

@@ -73,5 +73,31 @@ namespace ELearning_Management_System.Controllers
         // ViewData
         // ViewBag
         // ViewModel
+
+
+        [HttpGet]
+        public IActionResult Session()
+        {
+            // Session
+            var count = HttpContext.Session.GetInt32("Count") ?? 0;
+            HttpContext.Session.SetInt32("Count", ++count);
+            return Ok(count);
+        }
+
+        [HttpGet]
+        public IActionResult Cookie()
+        {
+            // Session
+            var count = int.Parse(HttpContext.Request.Cookies["Count"] ?? "0");
+            count++;
+            var cookieOptions = new CookieOptions()
+            {
+                Expires = DateTimeOffset.UtcNow.AddMonths(2),
+                IsEssential = true,
+                HttpOnly = true
+            };
+            HttpContext.Response.Cookies.Append("Count", count.ToString(), cookieOptions);
+            return Ok(count);
+        }
     }
 }
