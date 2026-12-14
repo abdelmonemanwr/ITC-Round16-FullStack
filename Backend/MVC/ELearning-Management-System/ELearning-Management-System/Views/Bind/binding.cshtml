@@ -1,0 +1,23 @@
+﻿<h2>Binding Result</h2>
+
+@* @model PriViewModel 
+<p>Name: @Model.name</p>
+<p>age: @Model.age</p>
+<p>Id: @Model.id</p> *@
+
+
+@* @model PriarrayViewModel
+@foreach (var c in Model.colors)
+{
+	<p>@c</p>
+} *@
+
+@* @model PridictViewModel
+@foreach (var kvp in Model.phones)
+{
+	<p>@kvp.Key: @kvp.Value</p>
+} *@
+
+@model CreateDeptViewModel
+<p>Name: @Model.deptName</p>
+<p>Loc: @Model.deptLocation</p>

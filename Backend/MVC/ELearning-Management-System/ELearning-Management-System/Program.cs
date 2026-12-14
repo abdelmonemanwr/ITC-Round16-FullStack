@@ -34,7 +34,7 @@ namespace ELearning_Management_System
                 app.UseHsts();
             }
 
-            app.UseMiddleware<FileLoggerMiddleware>();
+            //app.UseMiddleware<FileLoggerMiddleware>();
 
             app.UseHttpsRedirection();
             app.UseRouting();
