@@ -5,7 +5,8 @@
 
 @* <h2 style="color:@Model?.Color">@Model.Msg</h2> *@
 
-@* 
+
+@* 
 	<ul>
 	@foreach (var br in ViewBag.Branches)
 	{
@@ -15,7 +16,7 @@
 
 @* <h2>@(ViewBag.Temp+2)</h2> *@
 
-
+<a asp-controller="Students" asp-action="Create" class="btn btn-primary"> + Add Student</a>
 
 <table class="table table-bordered table-hover">
 	<thead>

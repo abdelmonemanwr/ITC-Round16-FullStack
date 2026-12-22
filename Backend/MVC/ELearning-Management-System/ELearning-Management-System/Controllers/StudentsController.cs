@@ -99,5 +99,30 @@ namespace ELearning_Management_System.Controllers
             HttpContext.Response.Cookies.Append("Count", count.ToString(), cookieOptions);
             return Ok(count);
         }
+
+        [HttpGet]
+        public IActionResult Create()
+        {
+            return View("AddNewStudent");
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Create(CreateStudentViewModel studentViewModel)
+        {
+            if (!ModelState.IsValid) { 
+
+                return View("AddNewStudent", studentViewModel);
+            }
+            await miniLMSContext.Students.AddAsync(new Student()
+            {
+                Name = studentViewModel.StName,
+                Address = studentViewModel.StAddress,
+                Email = studentViewModel.StEmail,
+                PhoneNumber = studentViewModel.StPhoneNumber,
+                CreatedAt = DateTime.UtcNow,
+            });
+            await miniLMSContext.SaveChangesAsync();
+            return RedirectToAction("GetStudents", "Students");
+        }
     }
 }

@@ -1,0 +1,39 @@
+﻿<!--Strong Type View-->
+@model CreateStudentViewModel
+
+<form asp-controller="Students" asp-action="Create" method="post">
+
+    @Html.LabelFor(s=>s.StName)
+    @Html.TextBoxFor(s=>s.StName, null, new
+    {
+		style = "color:green; font-size: 20px; font-weight: bold; border: 2px solid blue; border-radius: 5px; padding: 5px;",
+		@class="form form-control"
+    })
+	<span asp-validation-for="StName" class="text-danger"></span>
+
+    @Html.Label("StAddress")
+    @Html.TextBox("StAddress", null, new
+    {
+		style = "color:red; font-size: 20px; font-weight: bold; border: 2px solid blue; border-radius: 5px; padding: 5px;",
+		@class="form form-control"
+    })
+
+    <label asp-for="StEmail"></label>
+	<input asp-for="StEmail"/>
+
+	<label asp-for="StPhoneNumber"></label>
+	<input asp-for="StPhoneNumber"/>
+
+
+
+
+    <input type="submit" value="Create Student" class="btn btn-success"/>
+</form>
+
+<!-- Validation Scripts -->
+@* section Scripts { *@
+    @{
+	    await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+@* } *@
+
