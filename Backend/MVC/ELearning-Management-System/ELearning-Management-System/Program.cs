@@ -1,5 +1,6 @@
 using ELearning_Management_System.Middlewares;
 using ELearning_Management_System.Models;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 namespace ELearning_Management_System
@@ -18,6 +19,15 @@ namespace ELearning_Management_System
                 options.UseLazyLoadingProxies();
                 options.UseSqlServer(builder.Configuration.GetConnectionString("MiniLMS"));
             });
+
+            builder.Services.AddIdentity<ApplicationUser, IdentityRole<int>>(options =>
+            {
+                options.Password.RequireDigit = false;
+                options.Password.RequireLowercase = false;
+                options.Password.RequireNonAlphanumeric = false;
+                options.Password.RequireUppercase = false;
+                options.Password.RequiredLength = 4;
+            }).AddEntityFrameworkStores<MiniLMSContext>();
 
             builder.Services.AddSession(options =>
             {

@@ -1,8 +1,10 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 
 namespace ELearning_Management_System.Models
 {
-    public class MiniLMSContext : DbContext
+    public class MiniLMSContext : IdentityDbContext<ApplicationUser, IdentityRole<int>, int>
     {
         public MiniLMSContext() : base()
         {
@@ -24,6 +26,8 @@ namespace ELearning_Management_System.Models
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
+
+            //modelBuilder.Entity<AspNetUserLogins>().HasKey(l => new { l.LoginProvider, l.ProviderKey });
 
         }
     }
