@@ -75,14 +75,14 @@ namespace ELearning_Management_System.Controllers
             if (!ModelState.IsValid)
                 return View(model);
 
-            var user = await _userManager.FindByEmailAsync(model.Email.Trim());
+            var user = await userManager.FindByEmailAsync(model.Email.Trim());
             if (user == null)
             {
                 ModelState.AddModelError(string.Empty, "Invalid email or password.");
                 return View(model);
             }
 
-            var result = await _signInManager.PasswordSignInAsync(
+            var result = await signInManager.PasswordSignInAsync(
                 user,
                 model.Password,
                 isPersistent: model.RememberMe,
@@ -110,7 +110,7 @@ namespace ELearning_Management_System.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Logout()
         {
-            await _signInManager.SignOutAsync();
+            await signInManager.SignOutAsync();
             return RedirectToAction(nameof(Login));
         }
 
