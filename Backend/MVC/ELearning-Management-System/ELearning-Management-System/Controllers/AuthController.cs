@@ -3,17 +3,23 @@ using ELearning_Management_System.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.DataAnnotations;
 using System.Reflection.Metadata.Ecma335;
 
 namespace ELearning_Management_System.Controllers
 {
     public class AuthController : Controller
     {
+        // user manager >> identity user >> application user
+        // role manager >> identity role
+
+        private readonly RoleManager<IdentityRole<int>> roleManager;
         private readonly UserManager<ApplicationUser> userManager;
         private readonly SignInManager<ApplicationUser> signInManager;
 
-        public AuthController(UserManager<ApplicationUser> userManager, SignInManager<ApplicationUser> signInManager)
+        public AuthController(RoleManager<IdentityRole<int>> roleManager, UserManager<ApplicationUser> userManager, SignInManager<ApplicationUser> signInManager)
         {
+            this.roleManager = roleManager;
             this.userManager = userManager;
             this.signInManager = signInManager;
         }
@@ -51,6 +57,12 @@ namespace ELearning_Management_System.Controllers
 
                 return View("Register", model);
             }
+
+            if(!await roleManager.RoleExistsAsync("Student")){
+                await roleManager.CreateAsync(new IdentityRole<int>("Student"));
+            }
+
+            await userManager.AddToRoleAsync(appUser, "Student");
 
             await signInManager.SignInAsync(appUser, false);
 
@@ -119,6 +131,39 @@ namespace ELearning_Management_System.Controllers
         public IActionResult AccessDenied()
         {
             return View();
+        }
+
+        [HttpGet]
+        public IActionResult CreateRole()
+        {
+            return View("CreateRole");
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> CreateRole(CreateRoleViewModel roleModel)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View("CreateRole", roleModel);
+            }
+
+            var roleExists = await roleManager.RoleExistsAsync(roleModel.RoleName);
+            if (!roleExists)
+            {
+                await roleManager.CreateAsync(new IdentityRole<int>(roleModel.RoleName));
+                return RedirectToAction("GetRoles");
+            }
+
+            ModelState.AddModelError("RoleName", "Role already exists.");
+            return View("CreateRole", roleModel);
+        }
+
+        [HttpGet]
+        [AllowAnonymous]
+        public IActionResult GetRoles()
+        {
+            var myRoles = roleManager.Roles.ToList();
+            return View("GetRoles", myRoles);
         }
     }
 }

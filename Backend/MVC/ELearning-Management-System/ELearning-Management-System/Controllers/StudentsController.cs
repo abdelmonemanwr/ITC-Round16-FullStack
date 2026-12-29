@@ -49,6 +49,9 @@ namespace ELearning_Management_System.Controllers
             string color = "blue";
 
             var students = miniLMSContext.Students.ToList();
+
+            //var users = miniLMSContext.Users.Where(s=>s.user)
+
             List<GetStudentViewModel> studentsVM = new();
             foreach(var st in students)
             {
