@@ -1,5 +1,7 @@
 using ELearning_Management_System.Middlewares;
 using ELearning_Management_System.Models;
+using ELearning_Management_System.Services.Abstraction;
+using ELearning_Management_System.Services.Implementation;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
@@ -47,6 +49,8 @@ namespace ELearning_Management_System
             //app.UseMiddleware<FileLoggerMiddleware>();
 
             app.UseHttpsRedirection();
+            app.UseStaticFiles(); // register middleware to be able to serve static files from wwwroot folder
+
             app.UseRouting();
             app.UseSession();
             app.UseAuthorization();

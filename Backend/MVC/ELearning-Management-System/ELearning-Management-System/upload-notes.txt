@@ -1,0 +1,10 @@
+- Upload JPG / JPEG / PNG.
+- Maximum file size: 2 MB.
+- Validate extension.
+- Validate actual file signature.
+- Generate unique filename.
+- Save image inside wwwroot/uploads.
+- Display uploaded image.
+- Preview image before uploading.
+- Server-side validation.
+- Anti-forgery protection.
